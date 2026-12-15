@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maumdaero.github.io/maumdaero-travel/sitemap.xml
