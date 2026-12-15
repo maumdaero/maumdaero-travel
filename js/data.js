@@ -521,7 +521,7 @@ window.TRAVEL_DATA = {
   /* ==================== 주요 여행사 하루여행 · 기차여행 링크 ==================== */
   DAY_TOURS: [
     {
-      name: '경기관광플랫폼 (경기도 공식 여행)',
+      name: '경기 관광 플랫폼 (경기도 공식 여행)',
       ico: '🌿',
       tag: '경기도 공식',
       desc: '경기관광공사에서 운영하는 공식 관광 플랫폼 · 경기도 계절별 추천코스, 축제, 무장애 여행정보',
@@ -588,7 +588,7 @@ window.TRAVEL_DATA = {
   /* ==================== 서울·경기 지방자치단체 공식 홍보관 ==================== */
   MUNICIPAL_PORTALS: [
     { name: '서울 공식 관광포털 (비짓서울)', area: '서울특별시', url: 'https://korean.visitseoul.net' },
-    { name: '경기관광플랫폼 (경기관광공사 공식)', area: '경기도 전체', url: 'https://ggtour.or.kr' },
+    { name: '경기 관광 플랫폼 (경기관광공사 공식)', area: '경기도 전체', url: 'https://ggtour.or.kr' },
     { name: '종로구 문화관광', area: '서울 종로', url: 'https://tour.jongno.go.kr' },
     { name: '송파구 문화관광', area: '서울 송파', url: 'https://www.songpa.go.kr/culture/' },
     { name: '수원시 문화관광', area: '경기 수원', url: 'https://www.suwon.go.kr/web/visitsuwon/index.do' },

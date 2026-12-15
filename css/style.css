@@ -70,21 +70,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .font-btn[aria-pressed="true"] { background: #1f2933; color: #fff; border-color: #1f2933; }
 
+/* ---------------- 제작자 상단 띠 & 배너 ---------------- */
+.creator-strip {
+  background: linear-gradient(90deg, #fff6db, #ffe8c2, #fff6db);
+  border-bottom: 1.5px solid #f5b942;
+  padding: 8px 12px;
+  display: flex; justify-content: center; align-items: center;
+}
 .blog-cta {
-  display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;
-  padding: 7px 14px; border-radius: 999px;
-  background: linear-gradient(135deg, #fff2cc, #ffe0b2);
-  border: 1.5px solid #f59e0b;
-  color: #451a03; font-family: var(--head); font-size: 14px;
-  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.2);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 18px; border-radius: 999px;
+  background: linear-gradient(135deg, #fff9e6, #ffdca8);
+  border: 2px solid #f59e0b;
+  color: #451a03; font-family: var(--head); font-size: 16px;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
   transition: transform 0.15s, box-shadow 0.2s;
 }
-.blog-cta:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(245, 158, 11, 0.32); }
+.blog-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(245, 158, 11, 0.38); }
 .blog-cta-badge {
-  background: #ea580c; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 999px;
+  background: #ea580c; color: #fff; font-size: 12px; padding: 3px 9px; border-radius: 999px;
 }
-.blog-cta small { color: #92400e; font-family: var(--body); font-size: 12px; font-weight: 700; }
-.footer-creator { margin-bottom: 14px; }
+.blog-cta small { color: #92400e; font-family: var(--body); font-size: 13px; font-weight: 700; }
+.footer-creator { margin-bottom: 16px; display: flex; justify-content: center; }
 
 /* ---------------- 레이아웃 ---------------- */
 main { max-width: 1220px; margin: 0 auto; padding: 18px clamp(12px, 3vw, 28px) 60px; }
@@ -132,8 +139,12 @@ main { max-width: 1220px; margin: 0 auto; padding: 18px clamp(12px, 3vw, 28px) 6
 .btn.naver { background: var(--naver); color: #fff; border-color: var(--naver); }
 .btn.kakao { background: var(--kakao); color: #191919; border-color: #e6c600; }
 .btn.ghost-solid { background: #fff7ef; border-color: #f4c8a6; color: #9c3d14; }
-.btn.ggtour { background: #e8f5ee; border-color: #7cc4a5; color: #12563f; }
-.btn.ggtour:hover { background: #1f7a63; border-color: #1f7a63; color: #fff; }
+.btn.ggtour {
+  background: linear-gradient(135deg, #0f766e, #15803d);
+  border-color: #0f766e; color: #fff;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+}
+.btn.ggtour:hover { background: #115e59; border-color: #115e59; color: #fff; }
 .btn.small { padding: 7px 11px; font-size: 0.88em; border-radius: 10px; }
 .btn.round { width: 38px; height: 38px; padding: 0; border-radius: 50%; }
 
@@ -274,11 +285,10 @@ main { max-width: 1220px; margin: 0 auto; padding: 18px clamp(12px, 3vw, 28px) 6
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------------- 모바일 ---------------- */
-@media (max-width: 1160px) {
-  .topbar { flex-wrap: wrap; gap: 8px 10px; }
-  .topbar .blog-cta { order: 4; width: 100%; justify-content: center; padding: 6px 12px; font-size: 13px; }
-}
 @media (max-width: 720px) {
+  .creator-strip { padding: 6px 8px; }
+  .blog-cta { padding: 6px 12px; font-size: 14px; gap: 6px; }
+  .blog-cta small { font-size: 11px; }
   .topbar { position: static; flex-wrap: wrap; padding: 8px 12px; gap: 6px; }
   .logo-mark { width: 32px; height: 32px; font-size: 17px; }
   .logo-text { font-size: 18px; }
@@ -286,8 +296,6 @@ main { max-width: 1220px; margin: 0 auto; padding: 18px clamp(12px, 3vw, 28px) 6
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: 13px; padding: 6px 10px; }
   .font-btn { padding: 5px 10px; font-size: 13px; }
-  .blog-cta { padding: 5px 10px; font-size: 12px; gap: 5px; }
-  .blog-cta small { display: none; }
   main { padding: 12px 10px 44px; }
   .filter-group { align-items: flex-start; flex-direction: column; gap: 6px; }
   .chips { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
