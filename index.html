@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>마음대로 한국여행 · 서울·경기 계절별·연령별 관광 · 기차여행 · 하루여행</title>
-  <meta name="description" content="어르신·아이·가족이 쉽게 찾아가고 바로 예약하는 서울·경기 계절별 관광지, 기차여행, 주요 여행사 하루여행 모음. 티맵 검색·복사, 지자체 공식 홍보관, 웹 예약 바로가기." />
+  <title>마음대로 한국여행 · 서울·경기·인천 계절별·연령별 관광 · 기차여행 · 하루여행</title>
+  <meta name="description" content="어르신·아이·가족이 쉽게 찾아가고 바로 예약하는 서울·경기·인천 계절별 관광지, 기차여행, 주요 여행사 하루여행 모음. 티맵 검색·복사, 지자체 공식 홍보관, 웹 예약 바로가기." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -30,11 +30,11 @@
   <main id="top">
     <!-- 히어로 -->
     <section class="hero">
-      <div class="hero-badge">1단계 · 서울 · 경기 우선 오픈 (전국 순차 확장 예정)</div>
+      <div class="hero-badge">1단계 · 수도권(서울 · 경기 · 인천) 우선 오픈 (전국 순차 확장 예정)</div>
       <h1>쉽게 찾고, 티맵으로 바로 가고,<br />한 번에 예약하는 한국여행</h1>
-      <p>어르신 · 아이 · 가족을 위한 계절별 서울·경기 명소와 기차여행, 주요 여행사 하루여행을 모았습니다.<br />상세 안내는 각 지방자치단체 공식 홍보관으로 바로 연결됩니다.</p>
+      <p>어르신 · 아이 · 가족을 위한 계절별 서울·경기·인천 명소와 기차여행, 주요 여행사 하루여행을 모았습니다.<br />상세 안내는 각 지방자치단체 공식 홍보관으로 바로 연결됩니다.</p>
       <div class="hero-quick">
-        <a href="#spotsSection" class="btn primary">📍 서울·경기 관광지 보기</a>
+        <a href="#spotsSection" class="btn primary">📍 수도권 관광지 보기</a>
         <button id="quickTrainBtn" type="button" class="btn train">🚆 기차여행만 보기</button>
         <a href="#daytourSection" class="btn ghost-solid">🚌 여행사 하루여행 링크</a>
       </div>
@@ -43,22 +43,23 @@
     <!-- 필터 바 -->
     <section id="spotsSection" class="section">
       <div class="section-head">
-        <h2>📍 서울 · 경기 관광지 찾기</h2>
-        <span id="resultCount" class="count-badge">16곳</span>
+        <h2>📍 서울 · 경기 · 인천 관광지 찾기</h2>
+        <span id="resultCount" class="count-badge">23곳</span>
       </div>
 
       <div class="filter-panel card">
         <div class="search-row">
-          <input id="searchInput" type="search" placeholder="관광지, 지역(수원·가평·파주), 기차역 검색..." aria-label="관광지 검색" />
+          <input id="searchInput" type="search" placeholder="관광지, 지역(인천·양평·광주·안양·수원·가평), 기차역 검색..." aria-label="관광지 검색" />
           <button id="resetFilterBtn" type="button" class="btn small">초기화</button>
         </div>
 
         <div class="filter-group">
           <span class="filter-label">지역</span>
           <div class="chips" id="regionChips">
-            <button class="chip active" data-region="all">전체 (서울·경기)</button>
+            <button class="chip active" data-region="all">전체 (수도권)</button>
             <button class="chip" data-region="seoul">🏙️ 서울</button>
             <button class="chip" data-region="gyeonggi">🌿 경기</button>
+            <button class="chip" data-region="incheon">🌊 인천</button>
           </div>
         </div>
 
@@ -94,7 +95,7 @@
     <!-- 인터랙티브 지도 -->
     <section id="mapSection" class="section">
       <div class="section-head">
-        <h2>🗺️ 서울 · 경기 한눈에 지도</h2>
+        <h2>🗺️ 서울 · 경기 · 인천 한눈에 지도</h2>
         <small>마커를 누르면 티맵 복사 · 예약 · 홍보관 연결을 바로 열 수 있어요</small>
       </div>
       <div class="card map-card">
@@ -114,7 +115,7 @@
     <!-- 지방자치단체 공식 관광 홍보관 모음 -->
     <section id="portalSection" class="section">
       <div class="section-head">
-        <h2>🏛️ 서울 · 경기 지방자치단체 공식 관광 홍보관</h2>
+        <h2>🏛️ 서울 · 경기 · 인천 지방자치단체 공식 관광 홍보관</h2>
         <small>가장 정확한 입장료·휴무일·행사 일정은 공식 홍보관에서 확인하세요 (링크 복사 지원)</small>
       </div>
       <div id="portalGrid" class="portal-grid"></div>
@@ -144,7 +145,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="js/data.js?v=1"></script>
-  <script src="js/app.js?v=1"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>
