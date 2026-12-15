@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>마음대로 한국여행 · 서울·경기 계절별·연령별 관광 · 기차여행 · 하루여행</title>
+  <meta name="description" content="어르신·아이·가족이 쉽게 찾아가고 바로 예약하는 서울·경기 계절별 관광지, 기차여행, 주요 여행사 하루여행 모음. 티맵 검색·복사, 지자체 공식 홍보관, 웹 예약 바로가기." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#top" class="logo" aria-label="마음대로 한국여행 홈">
+      <span class="logo-mark" aria-hidden="true">🗺️</span>
+      <span class="logo-text">maumdaero <b>한국여행</b></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#spotsSection" class="active" data-tab="spots">관광지 찾기</a>
+      <a href="#mapSection" data-tab="map">지도 보기</a>
+      <a href="#daytourSection" data-tab="daytour">하루여행·예약</a>
+      <a href="#portalSection" data-tab="portal">지자체 홍보관</a>
+      <a href="https://maumdaero.github.io/" class="hub-link" target="_blank" rel="noopener noreferrer">🏠 전체 웹 모음</a>
+    </nav>
+    <button id="fontSizeBtn" class="font-btn" type="button" aria-pressed="false" title="어르신을 위한 큰 글씨 모드">🔍 큰 글씨</button>
+  </header>
+
+  <main id="top">
+    <!-- 히어로 -->
+    <section class="hero">
+      <div class="hero-badge">1단계 · 서울 · 경기 우선 오픈 (전국 순차 확장 예정)</div>
+      <h1>쉽게 찾고, 티맵으로 바로 가고,<br />한 번에 예약하는 한국여행</h1>
+      <p>어르신 · 아이 · 가족을 위한 계절별 서울·경기 명소와 기차여행, 주요 여행사 하루여행을 모았습니다.<br />상세 안내는 각 지방자치단체 공식 홍보관으로 바로 연결됩니다.</p>
+      <div class="hero-quick">
+        <a href="#spotsSection" class="btn primary">📍 서울·경기 관광지 보기</a>
+        <button id="quickTrainBtn" type="button" class="btn train">🚆 기차여행만 보기</button>
+        <a href="#daytourSection" class="btn ghost-solid">🚌 여행사 하루여행 링크</a>
+      </div>
+    </section>
+
+    <!-- 필터 바 -->
+    <section id="spotsSection" class="section">
+      <div class="section-head">
+        <h2>📍 서울 · 경기 관광지 찾기</h2>
+        <span id="resultCount" class="count-badge">16곳</span>
+      </div>
+
+      <div class="filter-panel card">
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="관광지, 지역(수원·가평·파주), 기차역 검색..." aria-label="관광지 검색" />
+          <button id="resetFilterBtn" type="button" class="btn small">초기화</button>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">지역</span>
+          <div class="chips" id="regionChips">
+            <button class="chip active" data-region="all">전체 (서울·경기)</button>
+            <button class="chip" data-region="seoul">🏙️ 서울</button>
+            <button class="chip" data-region="gyeonggi">🌿 경기</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">계절</span>
+          <div class="chips" id="seasonChips">
+            <button class="chip active" data-season="all">사계절</button>
+            <button class="chip" data-season="spring">🌸 봄</button>
+            <button class="chip" data-season="summer">☀️ 여름</button>
+            <button class="chip" data-season="autumn">🍁 가을</button>
+            <button class="chip" data-season="winter">❄️ 겨울</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">대상 · 테마</span>
+          <div class="chips" id="targetChips">
+            <button class="chip active" data-target="all">전체</button>
+            <button class="chip" data-target="senior">👵 어르신 추천</button>
+            <button class="chip" data-target="kids">🧒 아이 추천</button>
+            <button class="chip" data-target="family">👨‍👩‍👧‍👦 가족 추천</button>
+            <button class="chip chip-train" data-target="train">🚆 기차여행</button>
+            <button class="chip chip-book" data-target="bookable">🎟️ 웹 예약 가능</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 관광지 카드 목록 -->
+      <div id="spotGrid" class="spot-grid"></div>
+      <p id="emptyMsg" class="empty" hidden>조건에 맞는 관광지가 없습니다. 필터를 초기화해 보세요.</p>
+    </section>
+
+    <!-- 인터랙티브 지도 -->
+    <section id="mapSection" class="section">
+      <div class="section-head">
+        <h2>🗺️ 서울 · 경기 한눈에 지도</h2>
+        <small>마커를 누르면 티맵 복사 · 예약 · 홍보관 연결을 바로 열 수 있어요</small>
+      </div>
+      <div class="card map-card">
+        <div id="travelMap" class="map-box" aria-label="서울 경기 관광지 지도"></div>
+      </div>
+    </section>
+
+    <!-- 주요 여행사 하루 여행 & 기차여행 예약 링크 -->
+    <section id="daytourSection" class="section">
+      <div class="section-head">
+        <h2>🚌 주요 여행사 하루여행 · 기차여행 바로가기</h2>
+        <small>운전 부담 없이 당일치기로 다녀오기 좋은 주요 여행사·공식 예매 페이지</small>
+      </div>
+      <div id="daytourGrid" class="link-grid"></div>
+    </section>
+
+    <!-- 지방자치단체 공식 관광 홍보관 모음 -->
+    <section id="portalSection" class="section">
+      <div class="section-head">
+        <h2>🏛️ 서울 · 경기 지방자치단체 공식 관광 홍보관</h2>
+        <small>가장 정확한 입장료·휴무일·행사 일정은 공식 홍보관에서 확인하세요 (링크 복사 지원)</small>
+      </div>
+      <div id="portalGrid" class="portal-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><b>maumdaero 한국여행</b> · 1단계 서울·경기 시범 버전 (강원·충청·전라·경상·제주 순차 확장 예정)</p>
+    <p class="footer-sub">※ 운영시간·요금·예약 가능 여부는 계절과 사정에 따라 달라질 수 있으니 각 지자체 홍보관 및 공식 예약처를 확인해 주세요.</p>
+  </footer>
+
+  <!-- 상세 안내 모달 -->
+  <div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span id="modalBadges" class="modal-badges"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button id="modalCloseBtn" class="btn round" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/data.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
