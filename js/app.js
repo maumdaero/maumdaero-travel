@@ -430,8 +430,19 @@
     renderSpots();
   });
 
+  $('#quickJejuBtn').addEventListener('click', () => {
+    state.region = 'jeju';
+    state.target = 'all';
+    $$('#regionChips .chip').forEach((b) => b.classList.toggle('active', b.dataset.region === 'jeju'));
+    $$('#targetChips .chip').forEach((b, i) => b.classList.toggle('active', i === 0));
+    renderSpots();
+    $('#spotsSection').scrollIntoView({ behavior: 'smooth' });
+  });
+
   $('#quickTrainBtn').addEventListener('click', () => {
+    state.region = 'all';
     state.target = 'train';
+    $$('#regionChips .chip').forEach((b, i) => b.classList.toggle('active', i === 0));
     $$('#targetChips .chip').forEach((b) => b.classList.toggle('active', b.dataset.target === 'train'));
     renderSpots();
     $('#spotsSection').scrollIntoView({ behavior: 'smooth' });

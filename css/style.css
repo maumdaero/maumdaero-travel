@@ -145,6 +145,16 @@ main { max-width: 1220px; margin: 0 auto; padding: 18px clamp(12px, 3vw, 28px) 6
   box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
 }
 .btn.ggtour:hover { background: #115e59; border-color: #115e59; color: #fff; }
+.btn.jeju {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-color: #ea580c; color: #fff;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+.btn.jeju:hover { background: #c2410c; border-color: #c2410c; color: #fff; }
+.btn.jeju-outline {
+  background: #fff7ed; border-color: #fdba74; color: #c2410c;
+}
+.btn.jeju-outline:hover { background: #ffedd5; }
 .btn.small { padding: 7px 11px; font-size: 0.88em; border-radius: 10px; }
 .btn.round { width: 38px; height: 38px; padding: 0; border-radius: 50%; }
 
@@ -166,6 +176,7 @@ main { max-width: 1220px; margin: 0 auto; padding: 18px clamp(12px, 3vw, 28px) 6
 .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 .chip-train.active { background: var(--train); border-color: var(--train); }
 .chip-book.active { background: var(--accent); border-color: var(--accent); }
+.chip-jeju.active { background: #ea580c; border-color: #ea580c; }
 
 /* ---------------- 관광지 카드 ---------------- */
 .spot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
