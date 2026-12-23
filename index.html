@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>마음대로 한국여행 · 서울·경기·인천·제주 계절별·연령별 관광 · 기차여행 · 하루여행</title>
+  <title>마음대로 한국여행 · 서울·경기·인천·충청·제주 계절별·연령별 관광 · 기차여행 · 하루여행</title>
   <meta name="google-site-verification" content="VsDVHnp9MYcNxCTJvpTG-PcbWr2NkQrzk4T_MQ-PMHI" />
-  <meta name="description" content="마음대로 한국여행 - 어르신·아이·가족이 쉽게 찾아가고 바로 예약하는 서울·경기·인천·제주 계절별 관광지, 기차여행, 주요 여행사 하루여행 모음. 티맵 검색·복사, 경기·제주 공식 관광 플랫폼, 지자체 공식 홍보관, 웹 예약 바로가기." />
-  <meta name="keywords" content="마음대로 한국여행, maumdaero 한국여행, 서울 경기 인천 제주 관광지, 제주여행, 계절별 여행지, 어르신 가족 여행, 기차여행, 하루여행, 당일치기, 비짓제주, 경기 관광 플랫폼, 티맵 여행" />
+  <meta name="description" content="마음대로 한국여행 - 어르신·아이·가족이 쉽게 찾아가고 바로 예약하는 서울·경기·인천·충청·제주 계절별 관광지, 기차여행, 주요 여행사 하루여행 모음. 티맵 검색·복사, 경기·충청·제주 공식 관광 플랫폼, 지자체 공식 홍보관, 웹 예약 바로가기." />
+  <meta name="keywords" content="마음대로 한국여행, maumdaero 한국여행, 서울 경기 인천 충청 제주 관광지, 충청도 여행, 충북 충남 대전 세종 여행, 단양 청남대 부여 공주 태안 아산, 제주여행, 계절별 여행지, 어르신 가족 여행, 기차여행, 하루여행, 당일치기, 비짓제주, 경기 관광 플랫폼, 티맵 여행" />
   <link rel="canonical" href="https://maumdaero.github.io/maumdaero-travel/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="마음대로 한국여행 · 어르신·아이·가족 계절별 관광 & 하루여행" />
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body>
   <div class="creator-strip">
@@ -44,11 +44,12 @@
   <main id="top">
     <!-- 히어로 -->
     <section class="hero">
-      <div class="hero-badge">수도권(서울 · 경기 · 인천) + 🍊 제주 오픈 · 전국 순차 확장 중</div>
+      <div class="hero-badge">수도권(서울 · 경기 · 인천) + ⛰️ 충청 + 🍊 제주 오픈 · 전국 순차 확장 중</div>
       <h1>쉽게 찾고, 티맵으로 바로 가고,<br />한 번에 예약하는 한국여행</h1>
-      <p>어르신 · 아이 · 가족을 위한 계절별 서울·경기·인천·제주 명소와 기차여행, 주요 여행사 하루여행을 모았습니다.<br />상세 안내는 각 지방자치단체 공식 홍보관으로 바로 연결됩니다.</p>
+      <p>어르신 · 아이 · 가족을 위한 계절별 서울·경기·인천·충청·제주 명소와 기차여행, 주요 여행사 하루여행을 모았습니다.<br />상세 안내는 각 지방자치단체 공식 홍보관으로 바로 연결됩니다.</p>
       <div class="hero-quick">
         <a href="#spotsSection" class="btn primary">📍 전체 관광지 보기</a>
+        <button id="quickChungcheongBtn" type="button" class="btn chungcheong">⛰️ 충청여행만 보기</button>
         <button id="quickJejuBtn" type="button" class="btn jeju">🍊 제주여행만 보기</button>
         <button id="quickTrainBtn" type="button" class="btn train">🚆 기차여행만 보기</button>
         <a href="#daytourSection" class="btn ghost-solid">🚌 여행사 하루여행 링크</a>
@@ -60,13 +61,13 @@
     <!-- 필터 바 -->
     <section id="spotsSection" class="section">
       <div class="section-head">
-        <h2>📍 서울 · 경기 · 인천 · 제주 관광지 찾기</h2>
-        <span id="resultCount" class="count-badge">31곳</span>
+        <h2>📍 서울 · 경기 · 인천 · 충청 · 제주 관광지 찾기</h2>
+        <span id="resultCount" class="count-badge">41곳</span>
       </div>
 
       <div class="filter-panel card">
         <div class="search-row">
-          <input id="searchInput" type="search" placeholder="관광지, 지역(제주·서귀포·인천·양평·광주·안양·수원·가평), 기차역 검색..." aria-label="관광지 검색" />
+          <input id="searchInput" type="search" placeholder="관광지, 지역(충청·단양·청주·부여·공주·태안·대전·세종·제주·인천·양평), 기차역 검색..." aria-label="관광지 검색" />
           <button id="resetFilterBtn" type="button" class="btn small">초기화</button>
         </div>
 
@@ -77,6 +78,7 @@
             <button class="chip" data-region="seoul">🏙️ 서울</button>
             <button class="chip" data-region="gyeonggi">🌿 경기</button>
             <button class="chip" data-region="incheon">🌊 인천</button>
+            <button class="chip chip-chungcheong" data-region="chungcheong">⛰️ 충청</button>
             <button class="chip chip-jeju" data-region="jeju">🍊 제주</button>
           </div>
         </div>
@@ -113,11 +115,11 @@
     <!-- 인터랙티브 지도 -->
     <section id="mapSection" class="section">
       <div class="section-head">
-        <h2>🗺️ 서울 · 경기 · 인천 · 제주 한눈에 지도</h2>
+        <h2>🗺️ 서울 · 경기 · 인천 · 충청 · 제주 한눈에 지도</h2>
         <small>마커를 누르면 티맵 복사 · 예약 · 홍보관 연결을 바로 열 수 있어요</small>
       </div>
       <div class="card map-card">
-        <div id="travelMap" class="map-box" aria-label="서울 경기 인천 제주 관광지 지도"></div>
+        <div id="travelMap" class="map-box" aria-label="서울 경기 인천 충청 제주 관광지 지도"></div>
       </div>
     </section>
 
@@ -133,7 +135,7 @@
     <!-- 지방자치단체 공식 관광 홍보관 모음 -->
     <section id="portalSection" class="section">
       <div class="section-head">
-        <h2>🏛️ 서울 · 경기 · 인천 · 제주 지방자치단체 공식 관광 홍보관</h2>
+        <h2>🏛️ 서울 · 경기 · 인천 · 충청 · 제주 지방자치단체 공식 관광 홍보관</h2>
         <small>가장 정확한 입장료·휴무일·행사 일정은 공식 홍보관에서 확인하세요 (링크 복사 지원)</small>
       </div>
       <div id="portalGrid" class="portal-grid"></div>
@@ -148,7 +150,7 @@
         <small>gold000.tistory.com ↗</small>
       </a>
     </div>
-    <p><b>maumdaero 한국여행</b> · 수도권(서울·경기·인천) + 제주 오픈 (강원·충청·전라·경상 순차 확장 예정)</p>
+    <p><b>maumdaero 한국여행</b> · 수도권(서울·경기·인천) + 충청 + 제주 오픈 (강원·전라·경상 순차 확장 예정)</p>
     <p class="footer-sub">※ 운영시간·요금·예약 가능 여부는 계절과 사정에 따라 달라질 수 있으니 각 지자체 홍보관 및 공식 예약처를 확인해 주세요.</p>
   </footer>
 
@@ -170,7 +172,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="js/data.js?v=5"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

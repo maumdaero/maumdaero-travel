@@ -430,6 +430,15 @@
     renderSpots();
   });
 
+  $('#quickChungcheongBtn').addEventListener('click', () => {
+    state.region = 'chungcheong';
+    state.target = 'all';
+    $$('#regionChips .chip').forEach((b) => b.classList.toggle('active', b.dataset.region === 'chungcheong'));
+    $$('#targetChips .chip').forEach((b, i) => b.classList.toggle('active', i === 0));
+    renderSpots();
+    $('#spotsSection').scrollIntoView({ behavior: 'smooth' });
+  });
+
   $('#quickJejuBtn').addEventListener('click', () => {
     state.region = 'jeju';
     state.target = 'all';
